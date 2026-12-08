@@ -1,0 +1,13 @@
+# Veridian Square — South Corridor Business Park
+# Domain: https://veridian-square.nandlab.in
+#
+# STAGING MODE (ACTIVE): Blocks indexing until client sign-off.
+# TO GO LIVE: Comment out "Disallow: /" below and uncomment "Allow: /" + Sitemap.
+
+User-agent: *
+Disallow: /
+
+# --- LIVE PRODUCTION RULES (Uncomment on launch) ---
+# User-agent: *
+# Allow: /
+# Sitemap: https://veridian-square.nandlab.in/sitemap.xml
