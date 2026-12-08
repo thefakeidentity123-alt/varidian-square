@@ -142,10 +142,10 @@
       if (!mobileBlurScrim) return;
       if (val < 50) {
         mobileBlurScrim.style.background =
-          'radial-gradient(circle at 50% 38%, rgba(247, 245, 240, 0.74) 0%, rgba(239, 236, 230, 0.90) 100%)';
+          'radial-gradient(circle at 50% 38%, rgba(247, 245, 240, 0.42) 0%, rgba(239, 236, 230, 0.64) 100%)';
       } else {
         mobileBlurScrim.style.background =
-          'radial-gradient(circle at 50% 38%, rgba(11, 13, 18, 0.68) 0%, rgba(11, 13, 18, 0.86) 100%)';
+          'radial-gradient(circle at 50% 38%, rgba(11, 13, 18, 0.36) 0%, rgba(11, 13, 18, 0.60) 100%)';
       }
     }
 
