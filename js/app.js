@@ -360,6 +360,140 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', updateGlobalScrollProgress, { passive: true });
   }
 
+  // 2B. Ultra-Luxury Architectural Pre-Loader (#luxury-preloader) ------------
+  (function initLuxuryPreloader() {
+    const preloaderEl = document.getElementById('luxury-preloader');
+    if (!preloaderEl) return;
+
+    if (prefersReducedMotion) {
+      preloaderEl.style.display = 'none';
+      preloaderEl.style.pointerEvents = 'none';
+      document.body.classList.remove('is-preloading');
+      return;
+    }
+
+    const innerEl = preloaderEl.querySelector('.preloader-inner');
+    const strokeEls = preloaderEl.querySelectorAll('.preloader-stroke');
+    const fillEl = document.getElementById('preloader-progress-fill');
+    const counterEl = document.getElementById('preloader-counter');
+    const trackEl = preloaderEl.querySelector('.preloader-track');
+
+    document.body.classList.add('is-preloading');
+    if (lenis) lenis.stop();
+
+    strokeEls.forEach((el) => {
+      if (typeof el.getTotalLength === 'function') {
+        const len = Math.ceil(el.getTotalLength());
+        el.style.strokeDasharray = `${len}`;
+        el.style.strokeDashoffset = `${len}`;
+      }
+    });
+
+    const setProgressUI = (pct) => {
+      const clampedPct = Math.max(0, Math.min(100, Math.round(pct)));
+      const label = `${String(clampedPct).padStart(2, '0')}%`;
+      if (counterEl) counterEl.textContent = label;
+      if (fillEl) fillEl.style.width = `${clampedPct}%`;
+      if (trackEl) trackEl.setAttribute('aria-valuenow', String(clampedPct));
+    };
+
+    const progressState = { value: 0 };
+    let introReady = false;
+    let pageReady = document.readyState === 'complete';
+    let exitStarted = false;
+    let failsafeTimer = null;
+
+    const unlockAfterExit = () => {
+      preloaderEl.style.display = 'none';
+      preloaderEl.style.pointerEvents = 'none';
+      document.body.classList.remove('is-preloading');
+      if (lenis) lenis.start();
+      if (hasGSAP) window.ScrollTrigger.refresh();
+    };
+
+    const startShutterExit = () => {
+      if (exitStarted) return;
+      exitStarted = true;
+      if (failsafeTimer) clearTimeout(failsafeTimer);
+
+      if (hasGSAP) {
+        const exitTl = window.gsap.timeline({ onComplete: unlockAfterExit });
+        exitTl.to(progressState, {
+          value: 100,
+          duration: 0.16,
+          ease: 'power2.out',
+          onUpdate: () => setProgressUI(progressState.value)
+        });
+        if (innerEl) {
+          exitTl.to(innerEl, {
+            opacity: 0,
+            y: -18,
+            duration: 0.4,
+            ease: 'power2.in'
+          }, '-=0.04');
+        }
+        exitTl.to(preloaderEl, {
+          yPercent: -100,
+          duration: 0.95,
+          ease: 'power4.inOut'
+        }, '-=0.2');
+      } else {
+        setProgressUI(100);
+        preloaderEl.style.transition = 'transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease';
+        preloaderEl.style.transform = 'translateY(-100%)';
+        preloaderEl.style.opacity = '0';
+        setTimeout(unlockAfterExit, 760);
+      }
+    };
+
+    const maybeTriggerExit = () => {
+      if (introReady && pageReady) {
+        startShutterExit();
+      }
+    };
+
+    // Strict 2.0s maximum failsafe so slow connections never stall
+    failsafeTimer = setTimeout(startShutterExit, 2000);
+
+    if (hasGSAP) {
+      window.gsap.to(strokeEls, {
+        strokeDashoffset: 0,
+        duration: 0.82,
+        stagger: 0.06,
+        ease: 'power2.out'
+      });
+
+      window.gsap.to(progressState, {
+        value: 88,
+        duration: 0.85,
+        ease: 'power2.out',
+        onUpdate: () => setProgressUI(progressState.value),
+        onComplete: () => {
+          introReady = true;
+          maybeTriggerExit();
+        }
+      });
+    } else {
+      strokeEls.forEach((el) => {
+        el.style.strokeDashoffset = '0';
+      });
+      setProgressUI(88);
+      introReady = true;
+      maybeTriggerExit();
+    }
+
+    if (!pageReady) {
+      window.addEventListener(
+        'load',
+        () => {
+          pageReady = true;
+          maybeTriggerExit();
+        },
+        { once: true }
+      );
+    }
+  })();
+
   function smoothScrollToTarget(targetOrY, offset = -84) {
     const targetEl = typeof targetOrY === 'string' ? document.querySelector(targetOrY) : targetOrY;
     if (!targetEl && typeof targetOrY !== 'number') return;

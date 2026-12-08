@@ -136,8 +136,22 @@
       }
     }
 
+    var mobileBlurScrim = document.getElementById('hero-mobile-blur-scrim');
+
+    function syncMobileBlurScrim(val) {
+      if (!mobileBlurScrim) return;
+      if (val < 50) {
+        mobileBlurScrim.style.background =
+          'radial-gradient(circle at 50% 38%, rgba(247, 245, 240, 0.74) 0%, rgba(239, 236, 230, 0.90) 100%)';
+      } else {
+        mobileBlurScrim.style.background =
+          'radial-gradient(circle at 50% 38%, rgba(11, 13, 18, 0.68) 0%, rgba(11, 13, 18, 0.86) 100%)';
+      }
+    }
+
     function setSunProgress(val) {
       state.sunProgress = Math.max(0, Math.min(100, val));
+      syncMobileBlurScrim(state.sunProgress);
       if (state.mode === 'webgl-3d') {
         updateSolarRig();
       } else {
@@ -1417,6 +1431,7 @@
     function updateSolarRig() {
       if (!sunLight || !scene) return;
       var val = state.sunProgress;
+      syncMobileBlurScrim(val);
       var nightT = val / 100;
 
       // Sky & Fog: #E6E0D4 (Warm Daylight) <-> #090B10 (Deep Architectural Night)

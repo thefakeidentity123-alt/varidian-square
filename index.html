@@ -144,6 +144,30 @@
 </head>
 
 <body>
+  <!-- Ultra-Luxury Architectural Pre-Loader Curtain -->
+  <div id="luxury-preloader" class="luxury-preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <svg class="preloader-monogram" width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect class="preloader-stroke" x="8" y="8" width="56" height="56" rx="1" stroke="#C6A87C" stroke-width="1.25" stroke-opacity="0.34" />
+        <path class="preloader-stroke" d="M 18 56 L 18 20 L 31 15 L 31 56" stroke="#C6A87C" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter" />
+        <path class="preloader-stroke" d="M 41 56 L 41 15 L 54 20 L 54 56" stroke="#C6A87C" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter" />
+        <path class="preloader-stroke" d="M 27 56 L 27 38 A 9 9 0 0 1 45 38 L 45 56" stroke="#C6A87C" stroke-width="1.25" />
+        <line class="preloader-stroke" x1="14" y1="56" x2="58" y2="56" stroke="#C6A87C" stroke-width="1.25" />
+        <line class="preloader-stroke" x1="31" y1="27" x2="41" y2="27" stroke="#C6A87C" stroke-width="1.25" />
+      </svg>
+
+      <div class="preloader-wordmark">VERIDIAN SQUARE</div>
+      <div class="preloader-subtitle">NAROL–ASLALI COMMERCIAL CORRIDOR</div>
+
+      <div class="preloader-progress-row">
+        <div class="preloader-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="preloader-progress-fill" class="preloader-progress-fill"></div>
+        </div>
+        <span id="preloader-counter" class="preloader-counter mono">00%</span>
+      </div>
+    </div>
+  </div>
+
   <a href="#main-content" class="skip-link">Skip to project specifications</a>
 
   <!-- Top 2px Champagne Brass Scroll Progress Line -->
@@ -248,6 +272,9 @@
           <canvas id="spatial-tower-canvas" data-cursor-label="ORBIT" aria-label="Real-time 3D spatial model of Veridian Square"></canvas>
           <div id="spatial-scrim" class="spatial-scrim" aria-hidden="true"></div>
         </div>
+
+        <!-- Mobile & Tablet Frosted Blur Readability Scrim (<= 1023px only) -->
+        <div id="hero-mobile-blur-scrim" class="hero-mobile-blur-scrim" aria-hidden="true"></div>
 
         <!-- Floating 3D-Projected Glass & Brass Callout Pins (Visible on 35% Diagonal Sweep) -->
         <div id="spatial-callouts-layer" class="spatial-callouts-layer" aria-hidden="true">
@@ -582,8 +609,14 @@
           <div id="slider-track" class="slider-track">
             <!-- Slide 1 -->
             <article class="slide-card" data-slide-index="0" data-cursor-label="DRAG">
-              <div class="slide-visual slide-visual--boulevard">
-                <img src="assets/veridian-poster.webp" alt="Double-height ground floor retail boulevard at Veridian Square" class="slide-bg-photo" loading="lazy">
+              <div class="slide-visual slide-media-wrap slide-visual--boulevard">
+                <img
+                  src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=85"
+                  alt="Modern luxury glass-front double-height retail showroom facade and shopping promenade at Veridian Square"
+                  class="slide-bg-photo"
+                  decoding="async"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 500%22%3E%3Crect width=%22800%22 height=%22500%22 fill=%22%230b0d12%22/%3E%3Cg stroke=%22%23C6A87C%22 stroke-opacity=%220.28%22 fill=%22none%22%3E%3Crect x=%2290%22 y=%2270%22 width=%22620%22 height=%22360%22/%3E%3Cpath d=%22M210 430V150l110-35v315M480 430V115l110 35v280M320 220h160%22 stroke-width=%221.5%22/%3E%3C/g%3E%3C/svg%3E';"
+                >
                 <div class="slide-visual-scrim"></div>
                 <span class="slide-index-watermark mono">01</span>
               </div>
@@ -597,27 +630,14 @@
 
             <!-- Slide 2 -->
             <article class="slide-card" data-slide-index="1" data-cursor-label="DRAG">
-              <div class="slide-visual slide-visual--atrium">
-                <svg class="slide-arch-svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="atriumGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#1c222d" />
-                      <stop offset="100%" stop-color="#0b0d11" />
-                    </linearGradient>
-                  </defs>
-                  <rect width="800" height="500" fill="url(#atriumGrad)" />
-                  <g stroke="rgba(198,168,124,0.28)" stroke-width="1" fill="none">
-                    <rect x="120" y="55" width="560" height="390" />
-                    <line x1="260" y1="55" x2="260" y2="445" />
-                    <line x1="400" y1="55" x2="400" y2="445" />
-                    <line x1="540" y1="55" x2="540" y2="445" />
-                    <line x1="120" y1="155" x2="680" y2="155" />
-                    <line x1="120" y1="265" x2="680" y2="265" />
-                    <line x1="120" y1="365" x2="680" y2="365" />
-                  </g>
-                  <rect x="290" y="95" width="90" height="310" fill="rgba(217,107,39,0.16)" stroke="#C6A87C" stroke-width="1.5" />
-                  <rect x="420" y="95" width="90" height="310" fill="rgba(198,168,124,0.11)" stroke="#C6A87C" stroke-width="1.5" />
-                </svg>
+              <div class="slide-visual slide-media-wrap slide-visual--atrium">
+                <img
+                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85"
+                  alt="Contemporary glass-and-stone corporate office lobby and sunlit executive atrium at Veridian Square"
+                  class="slide-bg-photo"
+                  decoding="async"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 500%22%3E%3Crect width=%22800%22 height=%22500%22 fill=%22%230b0d12%22/%3E%3Cg stroke=%22%23C6A87C%22 stroke-opacity=%220.28%22 fill=%22none%22%3E%3Crect x=%22120%22 y=%2260%22 width=%22560%22 height=%22380%22/%3E%3Cline x1=%22260%22 y1=%2260%22 x2=%22260%22 y2=%22440%22/%3E%3Cline x1=%22400%22 y1=%2260%22 x2=%22400%22 y2=%22440%22/%3E%3Cline x1=%22540%22 y1=%2260%22 x2=%22540%22 y2=%22440%22/%3E%3Crect x=%22290%22 y=%22110%22 width=%22220%22 height=%22280%22 stroke-width=%221.5%22/%3E%3C/g%3E%3C/svg%3E';"
+                >
                 <div class="slide-visual-scrim"></div>
                 <span class="slide-index-watermark mono">02</span>
               </div>
@@ -631,19 +651,14 @@
 
             <!-- Slide 3 -->
             <article class="slide-card" data-slide-index="2" data-cursor-label="DRAG">
-              <div class="slide-visual slide-visual--fooddeck">
-                <svg class="slide-arch-svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="800" height="500" fill="#13161c" />
-                  <radialGradient id="amberGlow" cx="55%" cy="45%" r="55%">
-                    <stop offset="0%" stop-color="rgba(217,107,39,0.34)" />
-                    <stop offset="100%" stop-color="rgba(15,17,21,0)" />
-                  </radialGradient>
-                  <rect width="800" height="500" fill="url(#amberGlow)" />
-                  <g stroke="#C6A87C" stroke-opacity="0.32" fill="none">
-                    <path d="M 80 340 L 720 340 L 640 210 L 160 210 Z" />
-                    <rect x="200" y="130" width="400" height="80" fill="rgba(217,107,39,0.14)" />
-                  </g>
-                </svg>
+              <div class="slide-visual slide-media-wrap slide-visual--fooddeck">
+                <img
+                  src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1400&q=85"
+                  alt="Upscale architectural cafe terrace and sky-deck hospitality dining lounge at Veridian Square"
+                  class="slide-bg-photo"
+                  decoding="async"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 500%22%3E%3Crect width=%22800%22 height=%22500%22 fill=%22%230b0d12%22/%3E%3Cg stroke=%22%23C6A87C%22 stroke-opacity=%220.3%22 fill=%22none%22%3E%3Cpath d=%22M100 350h600l-80-130H180Z%22/%3E%3Crect x=%22210%22 y=%22130%22 width=%22380%22 height=%2290%22 stroke-width=%221.5%22/%3E%3C/g%3E%3C/svg%3E';"
+                >
                 <div class="slide-visual-scrim"></div>
                 <span class="slide-index-watermark mono">03</span>
               </div>
@@ -657,16 +672,14 @@
 
             <!-- Slide 4 -->
             <article class="slide-card" data-slide-index="3" data-cursor-label="DRAG">
-              <div class="slide-visual slide-visual--medical">
-                <svg class="slide-arch-svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="800" height="500" fill="#11161d" />
-                  <g stroke="rgba(198,168,124,0.28)" fill="none">
-                    <circle cx="400" cy="250" r="145" />
-                    <circle cx="400" cy="250" r="90" stroke-dasharray="6 6" />
-                    <line x1="400" y1="80" x2="400" y2="420" />
-                    <line x1="230" y1="250" x2="570" y2="250" />
-                  </g>
-                </svg>
+              <div class="slide-visual slide-media-wrap slide-visual--medical">
+                <img
+                  src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=85"
+                  alt="Clean sunlit modern healthcare reception and diagnostic clinic corridor architecture at Veridian Square"
+                  class="slide-bg-photo"
+                  decoding="async"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 500%22%3E%3Crect width=%22800%22 height=%22500%22 fill=%22%230b0d12%22/%3E%3Cg stroke=%22%23C6A87C%22 stroke-opacity=%220.28%22 fill=%22none%22%3E%3Ccircle cx=%22400%22 cy=%22250%22 r=%22140%22/%3E%3Cline x1=%22400%22 y1=%2290%22 x2=%22400%22 y2=%22410%22/%3E%3Cline x1=%22240%22 y1=%22250%22 x2=%22560%22 y2=%22250%22/%3E%3C/g%3E%3C/svg%3E';"
+                >
                 <div class="slide-visual-scrim"></div>
                 <span class="slide-index-watermark mono">04</span>
               </div>
@@ -680,15 +693,14 @@
 
             <!-- Slide 5 -->
             <article class="slide-card" data-slide-index="4" data-cursor-label="DRAG">
-              <div class="slide-visual slide-visual--parking">
-                <svg class="slide-arch-svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="800" height="500" fill="#0d1015" />
-                  <g stroke="rgba(198,168,124,0.3)" stroke-width="1.2" fill="none">
-                    <path d="M 90 420 L 290 120 L 510 120 L 710 420" />
-                    <line x1="160" y1="320" x2="640" y2="320" stroke-dasharray="10 8" stroke="#D96B27" />
-                    <line x1="220" y1="230" x2="580" y2="230" />
-                  </g>
-                </svg>
+              <div class="slide-visual slide-media-wrap slide-visual--parking">
+                <img
+                  src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=1400&q=85"
+                  alt="Sleek illuminated modern multi-level concrete-and-glass automated parking and EV bay structure at Veridian Square"
+                  class="slide-bg-photo"
+                  decoding="async"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 500%22%3E%3Crect width=%22800%22 height=%22500%22 fill=%22%230b0d12%22/%3E%3Cg stroke=%22%23C6A87C%22 stroke-opacity=%220.28%22 fill=%22none%22%3E%3Cpath d=%22M100 420L290 120h220l190 300%22/%3E%3Cline x1=%22170%22 y1=%22320%22 x2=%22630%22 y2=%22320%22 stroke-dasharray=%2210 8%22/%3E%3C/g%3E%3C/svg%3E';"
+                >
                 <div class="slide-visual-scrim"></div>
                 <span class="slide-index-watermark mono">05</span>
               </div>
@@ -702,8 +714,14 @@
 
             <!-- Slide 6 -->
             <article class="slide-card" data-slide-index="5" data-cursor-label="DRAG">
-              <div class="slide-visual slide-visual--plaza">
-                <img src="assets/veridian-poster.webp" alt="Landscaped stone plaza and illuminated twin towers at Veridian Square" class="slide-bg-photo" style="object-position: right bottom;" loading="lazy">
+              <div class="slide-visual slide-media-wrap slide-visual--plaza">
+                <img
+                  src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85"
+                  alt="Modern architectural commercial towers and landscaped central courtyard plaza at Veridian Square"
+                  class="slide-bg-photo"
+                  decoding="async"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 500%22%3E%3Crect width=%22800%22 height=%22500%22 fill=%22%230b0d12%22/%3E%3Cg stroke=%22%23C6A87C%22 stroke-opacity=%220.28%22 fill=%22none%22%3E%3Crect x=%22140%22 y=%2280%22 width=%22220%22 height=%22340%22/%3E%3Crect x=%22440%22 y=%22120%22 width=%22220%22 height=%22300%22/%3E%3Cline x1=%2280%22 y1=%22420%22 x2=%22720%22 y2=%22420%22/%3E%3C/g%3E%3C/svg%3E';"
+                >
                 <div class="slide-visual-scrim"></div>
                 <span class="slide-index-watermark mono">06</span>
               </div>
