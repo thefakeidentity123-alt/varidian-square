@@ -235,7 +235,7 @@ const TRANSIT_NODES = {
     role: 'BRTS & Highway Link',
     desc: 'Immediate BRTS bus interchange and junction connecting South Ahmedabad residential neighborhoods directly onto the Narol–Aslali commercial belt.'
   },
-  'sp-ring': {
+  'sp-ring-road': {
     title: 'Sardar Patel Ring Road',
     time: '6 Mins',
     dist: '2.9 km',
@@ -249,14 +249,14 @@ const TRANSIT_NODES = {
     role: 'B2B Enterprise Catchment',
     desc: 'One of Gujarat’s largest manufacturing and engineering clusters driving steady demand for supplier offices, banking, and medical services.'
   },
-  maninagar: {
+  'maninagar-station': {
     title: 'Maninagar Railway Station',
     time: '16 Mins',
     dist: '7.4 km',
     role: 'Suburban Rail Node',
     desc: 'Major southern suburban rail hub providing convenient regional employee and visitor transit access.'
   },
-  airport: {
+  'svp-airport': {
     title: 'SVP International Airport',
     time: '32 Mins',
     dist: '18.5 km',
@@ -418,7 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
       targetY = e.clientY;
       cursorEl.classList.add('is-visible');
 
-      const interactive = e.target.closest('a, button, input, select, .space-card, .slide-card, #spatial-tower-canvas');
+      const interactive = e.target.closest('a, button, input, select, .space-card, .slide-card, .map-landmark-node, #spatial-tower-canvas');
       cursorEl.classList.toggle('is-hovering', !!interactive);
 
       const labelHost = e.target.closest('[data-cursor-label]');
@@ -1080,21 +1080,136 @@ document.addEventListener('DOMContentLoaded', () => {
 
   recalcLedger();
 
-  // 11. Neighbourhood Spatial Transit Pins -----------------------------------
-  function selectTransitNode(nodeKey) {
-    const info = TRANSIT_NODES[nodeKey];
-    if (!info) return;
+  // 11. Self-Drawing Arterial Connectivity Map & Two-Way Hover Sync ----------
+  const routePaths = Array.from(document.querySelectorAll('.arterial-route-path'));
+  const landmarkNodes = Array.from(document.querySelectorAll('.map-landmark-node'));
+  const routeGroups = Array.from(document.querySelectorAll('.route-group'));
+  const corridorCards = Array.from(document.querySelectorAll('.landmark-corridor-card'));
+  const flowPulses = Array.from(document.querySelectorAll('.route-flow-pulse'));
+  const radarRings = Array.from(document.querySelectorAll('.map-radar-ring'));
+  const hubPulseRing = document.getElementById('hub-pulse-ring');
 
-    document.querySelectorAll('.transit-node-btn').forEach((btn) => {
-      btn.setAttribute('aria-pressed', btn.dataset.transit === nodeKey ? 'true' : 'false');
+  routePaths.forEach((path) => {
+    const len = typeof path.getTotalLength === 'function' ? path.getTotalLength() : 260;
+    path.dataset.totalLength = String(len);
+    if (!prefersReducedMotion && hasGSAP) {
+      path.style.strokeDasharray = `${len}`;
+      path.style.strokeDashoffset = `${len}`;
+    } else {
+      path.style.strokeDashoffset = '0';
+    }
+  });
+
+  if (hasGSAP && !prefersReducedMotion && routePaths.length) {
+    window.gsap.set(landmarkNodes, { opacity: 0, scale: 0.7, transformOrigin: '0px 0px' });
+    window.gsap.set(flowPulses, { opacity: 0 });
+    window.gsap.set(radarRings, { opacity: 0 });
+
+    const mapTl = window.gsap.timeline({
+      scrollTrigger: {
+        trigger: '#connectivity',
+        start: 'top 72%',
+        once: true
+      }
     });
 
-    document.querySelectorAll('.transit-pin-btn').forEach((pin) => {
-      const circle = pin.querySelector('circle');
-      if (!circle) return;
-      const active = pin.dataset.transit === nodeKey;
-      circle.setAttribute('fill', active ? '#D96B27' : '#C6A87C');
-      circle.setAttribute('r', active ? '9.5' : '7');
+    // Step 1: Expand Radar Rings & Concentric Hub Pulse
+    mapTl.to(radarRings, {
+      opacity: 1,
+      duration: 0.65,
+      stagger: 0.1,
+      ease: 'power2.out'
+    }, 0);
+
+    if (hubPulseRing) {
+      window.gsap.fromTo(
+        hubPulseRing,
+        { attr: { r: 14 }, opacity: 0.8 },
+        {
+          attr: { r: 30 },
+          opacity: 0,
+          duration: 2.0,
+          repeat: -1,
+          ease: 'power1.out'
+        }
+      );
+    }
+
+    // Step 2 & 3: Staggered Arterial Stroke-Draw + Synchronized Landmark Pop-In
+    routePaths.forEach((path, idx) => {
+      const routeKey = path.dataset.route;
+      const startTime = 0.25 + idx * 0.22;
+      const matchingNode = document.querySelector(`.map-landmark-node[data-route="${routeKey}"]`);
+
+      mapTl.to(path, {
+        strokeDashoffset: 0,
+        duration: 1.25,
+        ease: 'power2.inOut'
+      }, startTime);
+
+      if (matchingNode) {
+        mapTl.to(matchingNode, {
+          opacity: 1,
+          scale: 1,
+          duration: 0.45,
+          ease: 'back.out(1.7)'
+        }, startTime + 1.0);
+      }
+    });
+
+    // Step 4: Continuous Directional Transit Flow Pulses
+    const finishTime = 0.25 + (routePaths.length - 1) * 0.22 + 1.25;
+    mapTl.to(flowPulses, {
+      opacity: 0.85,
+      duration: 0.45,
+      onComplete: () => {
+        window.gsap.to(flowPulses, {
+          strokeDashoffset: -40,
+          duration: 1.8,
+          repeat: -1,
+          ease: 'none'
+        });
+      }
+    }, finishTime);
+  } else {
+    landmarkNodes.forEach((n) => {
+      n.style.opacity = '1';
+    });
+    flowPulses.forEach((f) => {
+      f.style.opacity = '0.7';
+    });
+  }
+
+  function highlightRoute(routeKey) {
+    routeGroups.forEach((rg) => {
+      const match = rg.dataset.route === routeKey;
+      rg.classList.toggle('is-highlighted-route', match);
+      rg.classList.toggle('is-dimmed-route', !match);
+    });
+    landmarkNodes.forEach((node) => {
+      const match = node.dataset.route === routeKey;
+      node.classList.toggle('is-highlighted-route', match);
+      node.classList.toggle('is-dimmed-route', !match);
+    });
+    corridorCards.forEach((card) => {
+      card.classList.toggle('is-highlighted-route', card.dataset.route === routeKey);
+    });
+  }
+
+  function clearRouteHighlights() {
+    routeGroups.forEach((rg) => rg.classList.remove('is-highlighted-route', 'is-dimmed-route'));
+    landmarkNodes.forEach((node) => node.classList.remove('is-highlighted-route', 'is-dimmed-route'));
+    corridorCards.forEach((card) => card.classList.remove('is-highlighted-route'));
+  }
+
+  function selectTransitNode(routeKey) {
+    const info = TRANSIT_NODES[routeKey];
+    if (!info) return;
+
+    corridorCards.forEach((card) => {
+      const active = card.dataset.route === routeKey;
+      card.classList.toggle('is-active', active);
+      card.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
     document.getElementById('transit-detail-title').textContent = info.title;
@@ -1104,12 +1219,17 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('transit-detail-desc').textContent = info.desc;
   }
 
-  document.querySelectorAll('[data-transit]').forEach((el) => {
-    el.addEventListener('click', () => selectTransitNode(el.dataset.transit));
+  [...landmarkNodes, ...corridorCards].forEach((el) => {
+    const routeKey = el.dataset.route;
+    el.addEventListener('mouseenter', () => highlightRoute(routeKey));
+    el.addEventListener('mouseleave', clearRouteHighlights);
+    el.addEventListener('focus', () => highlightRoute(routeKey));
+    el.addEventListener('blur', clearRouteHighlights);
+    el.addEventListener('click', () => selectTransitNode(routeKey));
     el.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        selectTransitNode(el.dataset.transit);
+        selectTransitNode(routeKey);
       }
     });
   });
@@ -1226,15 +1346,17 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('close-exit-drawer-btn')?.addEventListener('click', closeExitDrawer);
   document.getElementById('exit-form-link')?.addEventListener('click', closeExitDrawer);
 
-  document.addEventListener('mouseleave', (e) => {
-    if (exitDrawerTriggered || e.clientY > 14) return;
-    const docScrollHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    if (window.scrollY / docScrollHeight >= 0.35 && exitDrawer) {
-      exitDrawerTriggered = true;
-      exitDrawer.classList.add('is-open');
-      exitDrawer.setAttribute('aria-hidden', 'false');
-    }
-  });
+  if (window.matchMedia('(pointer: fine) and (min-width: 1024px)').matches) {
+    document.addEventListener('mouseleave', (e) => {
+      if (exitDrawerTriggered || e.clientY > 14) return;
+      const docScrollHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (window.scrollY / docScrollHeight >= 0.35 && exitDrawer) {
+        exitDrawerTriggered = true;
+        exitDrawer.classList.add('is-open');
+        exitDrawer.setAttribute('aria-hidden', 'false');
+      }
+    });
+  }
 
   // Refresh ScrollTrigger once all DOM cards & sliders are mounted
   if (hasGSAP) {

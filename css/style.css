@@ -2273,74 +2273,152 @@ body.hero-daylight-active .staging-badge {
    ========================================================================== */
 .connectivity-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: 2.5rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 2.25rem;
+  align-items: start;
 }
 
 .transit-map-frame {
   position: relative;
-  padding: 1.5rem;
+  padding: 1.25rem;
   background: var(--glass-obsidian);
   backdrop-filter: blur(18px);
   border: 1px solid var(--border-dark-brass);
+  overflow: hidden;
 }
 
 .transit-svg {
   width: 100%;
+  max-width: 100%;
   height: auto;
-  overflow: visible;
+  display: block;
 }
 
-.transit-pin-btn {
+.route-track-bg {
+  fill: none;
+  stroke: rgba(198, 168, 124, 0.18);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transition: opacity 0.28s ease;
+}
+
+.arterial-route-path {
+  fill: none;
+  stroke: #c6a87c;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  transition: stroke 0.28s ease, stroke-width 0.28s ease, opacity 0.28s ease, filter 0.28s ease;
+}
+
+.route-flow-pulse {
+  fill: none;
+  stroke: #d96b27;
+  stroke-width: 2;
+  stroke-dasharray: 6 14;
+  stroke-linecap: round;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.map-landmark-node {
   cursor: pointer;
 }
 
-.transit-pin-btn circle {
-  transition: r 0.25s ease, fill 0.25s ease;
+.map-landmark-node .node-outer-ring,
+.map-landmark-node .node-inner-dot {
+  transition: transform 0.28s var(--ease-architectural), stroke 0.25s ease, fill 0.25s ease;
 }
 
-.transit-pin-list {
+.route-group.is-highlighted-route .arterial-route-path {
+  stroke: #d96b27;
+  stroke-width: 3.5;
+  filter: url(#route-active-glow);
+}
+
+.route-group.is-dimmed-route .arterial-route-path,
+.route-group.is-dimmed-route .route-track-bg,
+.route-group.is-dimmed-route .route-flow-pulse,
+.map-landmark-node.is-dimmed-route {
+  opacity: 0.28;
+}
+
+.map-landmark-node.is-highlighted-route .node-outer-ring {
+  stroke: #d96b27;
+  fill: rgba(217, 107, 39, 0.22);
+  transform: scale(1.28);
+}
+
+.map-landmark-node.is-highlighted-route .node-inner-dot {
+  fill: #d96b27;
+  transform: scale(1.22);
+}
+
+.connectivity-right-stack {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem;
-  margin-top: 1.2rem;
+  gap: 1.25rem;
 }
 
-.transit-node-btn {
+.landmark-cards-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.landmark-corridor-card {
+  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 0.9rem;
-  background: rgba(15, 17, 21, 0.72);
-  border: 1px solid var(--border-dark);
+  gap: 1rem;
+  padding: 0.92rem 1.1rem;
+  background: var(--glass-obsidian);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--accent-brass-hairline);
+  border-radius: var(--radius-sharp);
   text-align: left;
   cursor: pointer;
-  transition: all 0.22s ease;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--ease-architectural);
 }
 
-.transit-node-btn[aria-pressed="true"],
-.transit-node-btn:hover {
-  border-color: var(--accent-brass);
-  background: rgba(198, 168, 124, 0.14);
+.landmark-corridor-card:hover,
+.landmark-corridor-card.is-active,
+.landmark-corridor-card.is-highlighted-route {
+  border-color: var(--accent-terracotta);
+  background: linear-gradient(145deg, rgba(35, 39, 50, 0.88), rgba(15, 17, 21, 0.95));
+  transform: translateX(4px);
 }
 
-.transit-node-name {
-  font-size: 0.84rem;
+.landmark-card-title {
+  display: block;
+  font-size: 0.94rem;
   font-weight: 600;
   color: var(--ink-light);
 }
 
-.transit-node-time {
-  font-family: var(--font-mono);
+.landmark-card-meta {
+  display: block;
+  margin-top: 0.14rem;
   font-size: 0.78rem;
+  color: var(--ink-light-muted);
+}
+
+.landmark-card-time {
+  padding: 0.28rem 0.62rem;
+  border: 1px solid rgba(198, 168, 124, 0.42);
+  font-size: 0.74rem;
   color: var(--accent-brass);
   white-space: nowrap;
 }
 
+.landmark-corridor-card.is-active .landmark-card-time,
+.landmark-corridor-card:hover .landmark-card-time {
+  border-color: var(--accent-terracotta);
+  color: var(--ink-dark);
+  background: var(--accent-terracotta);
+  font-weight: 600;
+}
+
 .transit-detail-card {
-  padding: 2rem;
+  padding: 1.55rem;
   background: var(--glass-obsidian);
   backdrop-filter: blur(18px);
   border: 1px solid var(--accent-brass-hairline);
@@ -3006,5 +3084,16 @@ body.hero-daylight-active .staging-badge {
     visibility: visible !important;
     pointer-events: auto !important;
     margin-bottom: 1.5rem;
+  }
+
+  .arterial-route-path {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .map-landmark-node,
+  .map-radar-ring,
+  .route-flow-pulse {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

@@ -1072,107 +1072,238 @@
 
         <div class="connectivity-layout">
           <div class="transit-map-frame reveal-item">
-            <svg class="transit-svg" viewBox="0 0 640 360" role="img" aria-label="Interactive Spatial Transit Diagram showing drive times from Veridian Square">
-              <g stroke="rgba(247,245,240,0.06)" stroke-width="1">
-                <line x1="0" y1="90" x2="640" y2="90" />
-                <line x1="0" y1="180" x2="640" y2="180" />
-                <line x1="0" y1="270" x2="640" y2="270" />
-                <line x1="160" y1="0" x2="160" y2="360" />
-                <line x1="320" y1="0" x2="320" y2="360" />
-                <line x1="480" y1="0" x2="480" y2="360" />
+            <svg
+              id="arterial-connectivity-map"
+              class="transit-svg"
+              viewBox="0 0 640 540"
+              preserveAspectRatio="xMidYMid meet"
+              role="img"
+              aria-label="Self-drawing arterial spatial transit diagram from Veridian Square to Ahmedabad landmarks"
+            >
+              <defs>
+                <filter id="route-active-glow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Layer 1: Architectural Blueprint Grid & Concentric Time/Distance Rings -->
+              <g class="map-grid-layer">
+                <!-- 1px Coordinate Grid Lines -->
+                <g stroke="rgba(198, 168, 124, 0.10)" stroke-width="1">
+                  <line x1="0" y1="90" x2="640" y2="90" />
+                  <line x1="0" y1="180" x2="640" y2="180" />
+                  <line x1="0" y1="270" x2="640" y2="270" />
+                  <line x1="0" y1="360" x2="640" y2="360" />
+                  <line x1="0" y1="450" x2="640" y2="450" />
+                  <line x1="128" y1="0" x2="128" y2="540" />
+                  <line x1="256" y1="0" x2="256" y2="540" />
+                  <line x1="384" y1="0" x2="384" y2="540" />
+                  <line x1="512" y1="0" x2="512" y2="540" />
+                </g>
+
+                <!-- Background Highway Axes -->
+                <path d="M 60 500 Q 190 420 285 345 T 520 95" fill="none" stroke="rgba(198, 168, 124, 0.14)" stroke-width="8" stroke-linecap="round" />
+                <path d="M 35 305 Q 155 475 460 475" fill="none" stroke="rgba(198, 168, 124, 0.10)" stroke-width="6" stroke-dasharray="10 8" />
+                <text x="122" y="514" fill="rgba(198, 168, 124, 0.45)" font-family="JetBrains Mono" font-size="8.5" letter-spacing="1.2">NH-48 • NAROL–ASLALI CORRIDOR</text>
+                <text x="415" y="494" fill="rgba(198, 168, 124, 0.4)" font-family="JetBrains Mono" font-size="8" letter-spacing="1" text-anchor="middle">SARDAR PATEL RING ROAD</text>
+
+                <!-- Three Concentric Dashed Radar Rings centered on Origin Hub (285, 345) -->
+                <circle class="map-radar-ring" cx="285" cy="345" r="105" fill="none" stroke="rgba(198, 168, 124, 0.24)" stroke-width="1" stroke-dasharray="4 5" />
+                <circle class="map-radar-ring" cx="285" cy="345" r="185" fill="none" stroke="rgba(198, 168, 124, 0.18)" stroke-width="1" stroke-dasharray="4 5" />
+                <circle class="map-radar-ring" cx="285" cy="345" r="255" fill="none" stroke="rgba(198, 168, 124, 0.13)" stroke-width="1" stroke-dasharray="4 5" />
+
+                <!-- Ring Zone Markers -->
+                <text class="map-radar-ring" x="285" y="462" fill="rgba(198, 168, 124, 0.58)" font-family="JetBrains Mono" font-size="8.5" text-anchor="middle" letter-spacing="1.1">5 MIN ZONE</text>
+                <text class="map-radar-ring" x="382" y="182" fill="rgba(198, 168, 124, 0.54)" font-family="JetBrains Mono" font-size="8.5" text-anchor="start" letter-spacing="1.1">15 MIN ZONE</text>
+                <text class="map-radar-ring" x="492" y="146" fill="rgba(198, 168, 124, 0.48)" font-family="JetBrains Mono" font-size="8.5" text-anchor="start" letter-spacing="1.1">30 MIN CORRIDOR</text>
               </g>
-              <circle cx="290" cy="195" r="58" fill="none" stroke="rgba(198,168,124,0.22)" stroke-dasharray="4 4" />
-              <circle cx="290" cy="195" r="118" fill="none" stroke="rgba(198,168,124,0.16)" stroke-dasharray="4 4" />
-              <circle cx="290" cy="195" r="176" fill="none" stroke="rgba(198,168,124,0.10)" stroke-dasharray="4 4" />
-              <path d="M 90 330 Q 250 245 290 195 T 555 45" fill="none" stroke="rgba(217,107,39,0.5)" stroke-width="2.5" />
-              <g id="transit-connectors" stroke="rgba(198,168,124,0.45)" stroke-width="1.2">
-                <line x1="290" y1="195" x2="215" y2="145" />
-                <line x1="290" y1="195" x2="160" y2="255" />
-                <line x1="290" y1="195" x2="425" y2="235" />
-                <line x1="290" y1="195" x2="430" y2="115" />
-                <line x1="290" y1="195" x2="545" y2="55" />
+
+              <!-- Layer 2: Self-Drawing Arterial Route Paths (Originating from Hub 285, 345) -->
+              <g class="map-routes-layer">
+                <!-- 1. Narol Circle (4 Mins - NW) -->
+                <g class="route-group" data-route="narol-circle">
+                  <path class="route-track-bg" d="M 285 345 Q 238 292 175 255" />
+                  <path class="arterial-route-path" data-route="narol-circle" d="M 285 345 Q 238 292 175 255" />
+                  <path class="route-flow-pulse" data-route="narol-circle" d="M 285 345 Q 238 292 175 255" />
+                </g>
+
+                <!-- 2. Sardar Patel Ring Road (6 Mins - SW) -->
+                <g class="route-group" data-route="sp-ring-road">
+                  <path class="route-track-bg" d="M 285 345 Q 212 392 135 410" />
+                  <path class="arterial-route-path" data-route="sp-ring-road" d="M 285 345 Q 212 392 135 410" />
+                  <path class="route-flow-pulse" data-route="sp-ring-road" d="M 285 345 Q 212 392 135 410" />
+                </g>
+
+                <!-- 3. Vatva GIDC Industrial Hub (10 Mins - East) -->
+                <g class="route-group" data-route="vatva-gidc">
+                  <path class="route-track-bg" d="M 285 345 Q 395 318 490 325" />
+                  <path class="arterial-route-path" data-route="vatva-gidc" d="M 285 345 Q 395 318 490 325" />
+                  <path class="route-flow-pulse" data-route="vatva-gidc" d="M 285 345 Q 395 318 490 325" />
+                </g>
+
+                <!-- 4. Maninagar Railway Station (16 Mins - NE) -->
+                <g class="route-group" data-route="maninagar-station">
+                  <path class="route-track-bg" d="M 285 345 Q 395 292 465 200" />
+                  <path class="arterial-route-path" data-route="maninagar-station" d="M 285 345 Q 395 292 465 200" />
+                  <path class="route-flow-pulse" data-route="maninagar-station" d="M 285 345 Q 395 292 465 200" />
+                </g>
+
+                <!-- 5. SVP International Airport (32 Mins - North) -->
+                <g class="route-group" data-route="svp-airport">
+                  <path class="route-track-bg" d="M 285 345 C 292 248 310 158 315 78" />
+                  <path class="arterial-route-path" data-route="svp-airport" d="M 285 345 C 292 248 310 158 315 78" />
+                  <path class="route-flow-pulse" data-route="svp-airport" d="M 285 345 C 292 248 310 158 315 78" />
+                </g>
               </g>
-              <g>
-                <circle cx="290" cy="195" r="14" fill="rgba(217,107,39,0.22)" />
-                <circle cx="290" cy="195" r="6" fill="#D96B27" stroke="#F7F5F0" stroke-width="1.5" />
-                <text x="290" y="223" fill="#F7F5F0" font-family="JetBrains Mono" font-size="10" font-weight="600" text-anchor="middle">VERIDIAN SQUARE</text>
-              </g>
-              <g class="transit-pin-btn" data-transit="narol-circle" role="button" tabindex="0" aria-label="Narol Circle 4 Minutes">
-                <circle cx="215" cy="145" r="9.5" fill="#D96B27" stroke="#0F1115" stroke-width="2" />
-                <text x="200" y="132" fill="#F7F5F0" font-family="Plus Jakarta Sans" font-size="11" text-anchor="end">Narol Circle (4m)</text>
-              </g>
-              <g class="transit-pin-btn" data-transit="sp-ring" role="button" tabindex="0" aria-label="Sardar Patel Ring Road 6 Minutes">
-                <circle cx="160" cy="255" r="7" fill="#C6A87C" stroke="#0F1115" stroke-width="2" />
-                <text x="148" y="275" fill="#F7F5F0" font-family="Plus Jakarta Sans" font-size="11" text-anchor="end">SP Ring Road (6m)</text>
-              </g>
-              <g class="transit-pin-btn" data-transit="vatva-gidc" role="button" tabindex="0" aria-label="Vatva GIDC Hub 10 Minutes">
-                <circle cx="425" cy="235" r="7" fill="#C6A87C" stroke="#0F1115" stroke-width="2" />
-                <text x="438" y="242" fill="#F7F5F0" font-family="Plus Jakarta Sans" font-size="11" text-anchor="start">Vatva GIDC (10m)</text>
-              </g>
-              <g class="transit-pin-btn" data-transit="maninagar" role="button" tabindex="0" aria-label="Maninagar Railway Station 16 Minutes">
-                <circle cx="430" cy="115" r="7" fill="#C6A87C" stroke="#0F1115" stroke-width="2" />
-                <text x="442" y="118" fill="#F7F5F0" font-family="Plus Jakarta Sans" font-size="11" text-anchor="start">Maninagar Stn (16m)</text>
-              </g>
-              <g class="transit-pin-btn" data-transit="airport" role="button" tabindex="0" aria-label="SVP International Airport 32 Minutes">
-                <circle cx="545" cy="55" r="7" fill="#C6A87C" stroke="#0F1115" stroke-width="2" />
-                <text x="530" y="42" fill="#F7F5F0" font-family="Plus Jakarta Sans" font-size="11" text-anchor="end">SVP Airport (32m)</text>
+
+              <!-- Layer 3: Central Origin Hub & 5 Destination Landmark Nodes -->
+              <g class="map-nodes-layer">
+                <!-- Origin Hub: VERIDIAN SQUARE (285, 345) -->
+                <g class="map-origin-hub">
+                  <circle id="hub-pulse-ring" cx="285" cy="345" r="16" fill="none" stroke="#D96B27" stroke-width="1.5" opacity="0.7" />
+                  <circle cx="285" cy="345" r="11" fill="rgba(217, 107, 39, 0.22)" stroke="#C6A87C" stroke-width="1" />
+                  <polygon points="285,337 293,345 285,353 277,345" fill="#D96B27" stroke="#F7F5F0" stroke-width="1.2" />
+                  <rect x="171" y="366" width="228" height="24" rx="2" fill="rgba(15, 17, 21, 0.9)" stroke="rgba(198, 168, 124, 0.45)" stroke-width="1" />
+                  <text x="285" y="381.5" fill="#F7F5F0" font-family="JetBrains Mono" font-size="8.5" font-weight="600" text-anchor="middle" letter-spacing="0.4">VERIDIAN SQUARE • 22.9612° N, 72.5964° E</text>
+                </g>
+
+                <!-- Node 1: Narol Circle -->
+                <g transform="translate(175, 255)">
+                  <g class="map-landmark-node" data-route="narol-circle" role="button" tabindex="0" aria-label="Narol Circle 4 Minutes">
+                    <circle class="node-outer-ring" cx="0" cy="0" r="11" fill="rgba(15, 17, 21, 0.85)" stroke="#C6A87C" stroke-width="1.5" />
+                    <circle class="node-inner-dot" cx="0" cy="0" r="4.5" fill="#C6A87C" />
+                    <text x="-16" y="-5" fill="#F7F5F0" font-family="Plus Jakarta Sans" font-size="11.5" font-weight="600" text-anchor="end">Narol Circle</text>
+                    <rect x="-72" y="4" width="56" height="17" rx="2" fill="rgba(26, 29, 36, 0.92)" stroke="rgba(198, 168, 124, 0.4)" stroke-width="1" />
+                    <text x="-44" y="15.5" fill="#C6A87C" font-family="JetBrains Mono" font-size="8.5" font-weight="600" text-anchor="middle">4 MINS</text>
+                  </g>
+                </g>
+
+                <!-- Node 2: Sardar Patel Ring Road -->
+                <g transform="translate(135, 410)">
+                  <g class="map-landmark-node" data-route="sp-ring-road" role="button" tabindex="0" aria-label="Sardar Patel Ring Road 6 Minutes">
+                    <circle class="node-outer-ring" cx="0" cy="0" r="11" fill="rgba(15, 17, 21, 0.85)" stroke="#C6A87C" stroke-width="1.5" />
+                    <circle class="node-inner-dot" cx="0" cy="0" r="4.5" fill="#C6A87C" />
+                    <text x="-16" y="-5" fill="#F7F5F0" font-family="Plus Jakarta Sans" font-size="11.5" font-weight="600" text-anchor="end">SP Ring Road</text>
+                    <rect x="-72" y="4" width="56" height="17" rx="2" fill="rgba(26, 29, 36, 0.92)" stroke="rgba(198, 168, 124, 0.4)" stroke-width="1" />
+                    <text x="-44" y="15.5" fill="#C6A87C" font-family="JetBrains Mono" font-size="8.5" font-weight="600" text-anchor="middle">6 MINS</text>
+                  </g>
+                </g>
+
+                <!-- Node 3: Vatva GIDC Industrial Hub -->
+                <g transform="translate(490, 325)">
+                  <g class="map-landmark-node" data-route="vatva-gidc" role="button" tabindex="0" aria-label="Vatva GIDC Industrial Hub 10 Minutes">
+                    <circle class="node-outer-ring" cx="0" cy="0" r="11" fill="rgba(15, 17, 21, 0.85)" stroke="#C6A87C" stroke-width="1.5" />
+                    <circle class="node-inner-dot" cx="0" cy="0" r="4.5" fill="#C6A87C" />
+                    <text x="16" y="-5" fill="#F7F5F0" font-family="Plus Jakarta Sans" font-size="11.5" font-weight="600" text-anchor="start">Vatva GIDC Hub</text>
+                    <rect x="16" y="4" width="60" height="17" rx="2" fill="rgba(26, 29, 36, 0.92)" stroke="rgba(198, 168, 124, 0.4)" stroke-width="1" />
+                    <text x="46" y="15.5" fill="#C6A87C" font-family="JetBrains Mono" font-size="8.5" font-weight="600" text-anchor="middle">10 MINS</text>
+                  </g>
+                </g>
+
+                <!-- Node 4: Maninagar Railway Station -->
+                <g transform="translate(465, 200)">
+                  <g class="map-landmark-node" data-route="maninagar-station" role="button" tabindex="0" aria-label="Maninagar Railway Station 16 Minutes">
+                    <circle class="node-outer-ring" cx="0" cy="0" r="11" fill="rgba(15, 17, 21, 0.85)" stroke="#C6A87C" stroke-width="1.5" />
+                    <circle class="node-inner-dot" cx="0" cy="0" r="4.5" fill="#C6A87C" />
+                    <text x="16" y="-5" fill="#F7F5F0" font-family="Plus Jakarta Sans" font-size="11.5" font-weight="600" text-anchor="start">Maninagar Stn</text>
+                    <rect x="16" y="4" width="60" height="17" rx="2" fill="rgba(26, 29, 36, 0.92)" stroke="rgba(198, 168, 124, 0.4)" stroke-width="1" />
+                    <text x="46" y="15.5" fill="#C6A87C" font-family="JetBrains Mono" font-size="8.5" font-weight="600" text-anchor="middle">16 MINS</text>
+                  </g>
+                </g>
+
+                <!-- Node 5: SVP International Airport -->
+                <g transform="translate(315, 78)">
+                  <g class="map-landmark-node" data-route="svp-airport" role="button" tabindex="0" aria-label="SVP International Airport 32 Minutes">
+                    <circle class="node-outer-ring" cx="0" cy="0" r="11" fill="rgba(15, 17, 21, 0.85)" stroke="#C6A87C" stroke-width="1.5" />
+                    <circle class="node-inner-dot" cx="0" cy="0" r="4.5" fill="#C6A87C" />
+                    <text x="16" y="-5" fill="#F7F5F0" font-family="Plus Jakarta Sans" font-size="11.5" font-weight="600" text-anchor="start">SVP Int'l Airport</text>
+                    <rect x="16" y="4" width="60" height="17" rx="2" fill="rgba(26, 29, 36, 0.92)" stroke="rgba(198, 168, 124, 0.4)" stroke-width="1" />
+                    <text x="46" y="15.5" fill="#C6A87C" font-family="JetBrains Mono" font-size="8.5" font-weight="600" text-anchor="middle">32 MINS</text>
+                  </g>
+                </g>
               </g>
             </svg>
-
-            <div class="transit-pin-list" role="group" aria-label="Transit Nodes">
-              <button type="button" class="transit-node-btn" data-transit="narol-circle" aria-pressed="true">
-                <span class="transit-node-name">Narol Circle</span>
-                <span class="transit-node-time">4 Mins</span>
-              </button>
-              <button type="button" class="transit-node-btn" data-transit="sp-ring" aria-pressed="false">
-                <span class="transit-node-name">Sardar Patel Ring Road</span>
-                <span class="transit-node-time">6 Mins</span>
-              </button>
-              <button type="button" class="transit-node-btn" data-transit="vatva-gidc" aria-pressed="false">
-                <span class="transit-node-name">Vatva GIDC Industrial Hub</span>
-                <span class="transit-node-time">10 Mins</span>
-              </button>
-              <button type="button" class="transit-node-btn" data-transit="maninagar" aria-pressed="false">
-                <span class="transit-node-name">Maninagar Railway Station</span>
-                <span class="transit-node-time">16 Mins</span>
-              </button>
-              <button type="button" class="transit-node-btn" data-transit="airport" aria-pressed="false">
-                <span class="transit-node-name">SVP International Airport</span>
-                <span class="transit-node-time">32 Mins</span>
-              </button>
-            </div>
           </div>
 
-          <aside class="transit-detail-card reveal-item" aria-live="polite">
-            <span class="eyebrow eyebrow--dark-bg">Selected Transit Node</span>
-            <h3 id="transit-detail-title" class="display-title" style="font-size: 2rem; margin-top: 0.6rem;">Narol Circle</h3>
-            <div class="transit-metric-row">
-              <div>
-                <span class="dossier-metric-label">Drive Time</span>
-                <span id="transit-detail-time" class="ledger-kpi-num" style="color: var(--accent-brass);">4 Mins</span>
-              </div>
-              <div>
-                <span class="dossier-metric-label">Road Distance</span>
-                <span id="transit-detail-dist" class="ledger-kpi-num">1.8 km</span>
-              </div>
-              <div>
-                <span class="dossier-metric-label">Corridor Role</span>
-                <span id="transit-detail-role" class="ledger-kpi-num" style="font-size: 0.92rem;">BRTS &amp; Highway Link</span>
-              </div>
+          <!-- Right Column: Interactive Landmark Corridor Cards + Active Detail Readout -->
+          <div class="connectivity-right-stack reveal-item">
+            <div class="landmark-cards-list" role="list" aria-label="Ahmedabad Transit Corridors">
+              <button type="button" class="landmark-corridor-card is-active" role="listitem" data-route="narol-circle" aria-pressed="true">
+                <div>
+                  <span class="landmark-card-title">Narol Circle</span>
+                  <span class="landmark-card-meta">1.8 km • BRTS &amp; Highway Interchange</span>
+                </div>
+                <span class="landmark-card-time mono">4 Mins</span>
+              </button>
+
+              <button type="button" class="landmark-corridor-card" role="listitem" data-route="sp-ring-road" aria-pressed="false">
+                <div>
+                  <span class="landmark-card-title">Sardar Patel Ring Road</span>
+                  <span class="landmark-card-meta">2.9 km • South-West Orbital Expressway</span>
+                </div>
+                <span class="landmark-card-time mono">6 Mins</span>
+              </button>
+
+              <button type="button" class="landmark-corridor-card" role="listitem" data-route="vatva-gidc" aria-pressed="false">
+                <div>
+                  <span class="landmark-card-title">Vatva GIDC Industrial Hub</span>
+                  <span class="landmark-card-meta">4.6 km • East B2B Manufacturing Belt</span>
+                </div>
+                <span class="landmark-card-time mono">10 Mins</span>
+              </button>
+
+              <button type="button" class="landmark-corridor-card" role="listitem" data-route="maninagar-station" aria-pressed="false">
+                <div>
+                  <span class="landmark-card-title">Maninagar Railway Station</span>
+                  <span class="landmark-card-meta">7.4 km • North-East Suburban Rail Link</span>
+                </div>
+                <span class="landmark-card-time mono">16 Mins</span>
+              </button>
+
+              <button type="button" class="landmark-corridor-card" role="listitem" data-route="svp-airport" aria-pressed="false">
+                <div>
+                  <span class="landmark-card-title">SVP International Airport</span>
+                  <span class="landmark-card-meta">18.5 km • Northern Express Air Corridor</span>
+                </div>
+                <span class="landmark-card-time mono">32 Mins</span>
+              </button>
             </div>
-            <p id="transit-detail-desc" style="color: var(--ink-light-muted); margin-bottom: 1.5rem;">
-              Immediate BRTS bus interchange and junction connecting South Ahmedabad residential neighborhoods directly onto the Narol–Aslali commercial belt.
-            </p>
-            <a
-              href="https://www.google.com/maps/search/?api=1&amp;query=22.9924,72.5672"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn--outline-dark"
-            >
-              <i class="ti ti-compass" aria-hidden="true"></i>
-              Open Site Coordinates in Google Maps
-            </a>
-          </aside>
+
+            <aside class="transit-detail-card" aria-live="polite">
+              <span class="eyebrow eyebrow--dark-bg">Selected Arterial Corridor</span>
+              <h3 id="transit-detail-title" class="display-title" style="font-size: 1.85rem; margin-top: 0.5rem;">Narol Circle</h3>
+              <div class="transit-metric-row">
+                <div>
+                  <span class="dossier-metric-label">Drive Time</span>
+                  <span id="transit-detail-time" class="ledger-kpi-num" style="color: var(--accent-brass);">4 Mins</span>
+                </div>
+                <div>
+                  <span class="dossier-metric-label">Road Distance</span>
+                  <span id="transit-detail-dist" class="ledger-kpi-num">1.8 km</span>
+                </div>
+                <div>
+                  <span class="dossier-metric-label">Corridor Role</span>
+                  <span id="transit-detail-role" class="ledger-kpi-num" style="font-size: 0.9rem;">BRTS &amp; Highway Link</span>
+                </div>
+              </div>
+              <p id="transit-detail-desc" style="color: var(--ink-light-muted); margin-bottom: 1.25rem; font-size: 0.9rem;">
+                Immediate BRTS bus interchange and junction connecting South Ahmedabad residential neighborhoods directly onto the Narol–Aslali commercial belt.
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=22.9612,72.5964"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline-dark btn--sm"
+              >
+                <i class="ti ti-compass" aria-hidden="true"></i>
+                Open Site Coordinates in Google Maps
+              </a>
+            </aside>
+          </div>
         </div>
       </div>
     </section>
